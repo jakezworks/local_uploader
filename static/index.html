@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Upload</title>
+
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            height: 100vh;
+
+            user-select: none;
+            font-family: sans-serif;
+        }
+
+        .upload {
+            flex-direction: column;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .3);
+            padding: 2em;
+            gap: 10px;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input,
+        button {
+            box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+        }
+
+        ::file-selector-button {
+            padding: .25em 0em;
+            background: none;
+            border: none;
+            background-color: aquamarine;
+            padding: 7px;
+            border-radius: 10px;
+
+        }
+
+        button,
+        ::file-selector-button {
+            transition: all .1s;
+
+        }
+
+        button:hover,
+        ::file-selector-button:hover {
+            cursor: pointer;
+            transform: scale(.98);
+        }
+
+        input {
+            padding: 1em;
+        }
+
+        button {
+            width: 100%;
+            padding: .5em 0em;
+            background: none;
+            border: none;
+            background-color: aquamarine;
+            font-size: 15px;
+        }
+
+        .h {
+            font-weight: bolder;
+            text-align: left;
+            width: 100%;
+            font-size: 25px;
+        }
+
+        small {
+            font-weight: lighter;
+            font-size: small;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="center" style="height: 100vh;">
+        <div class="container upload" id="form">
+            <div style="width: 100%;">
+                <p class="h">Transfer Files <br> <small>xxx.xxx.xxx.xxx</small></p>
+            </div>
+            <input type="file" name="files" id="files" multiple>
+            <button id="uploadFiles">Upload</button>
+        </div>
+    </div>
+
+
+    <script>
+        const formData = new FormData(document.getElementById("form"))
+
+        try {
+            const response = await fetch("http://localhost:3000/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+        } catch (error) {
+            console.log(error)
+        }
+    </script>
+</body>
+
+</html>
